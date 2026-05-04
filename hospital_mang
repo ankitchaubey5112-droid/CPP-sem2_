@@ -1,0 +1,85 @@
+#include <iostream>
+#include <string>
+#include <iomanip>
+
+using namespace std;
+
+class Patient {
+private:
+    string name;
+    int age;
+    string appointmentDate;
+    float billingAmount;
+
+public:
+  
+    Patient() {
+        name = "Unknown";
+        age = 0;
+        appointmentDate = "N/A";
+        billingAmount = 0.0;
+    }
+
+
+    Patient(string n, int a, string date, float bill) {
+        name = n;
+        age = a;
+        appointmentDate = date;
+        billingAmount = bill;
+    }
+
+
+    void acceptDetails() {
+        cout << "Enter Patient Name: ";
+        cin.ignore(); 
+        getline(cin, name);
+        cout << "Enter Patient Age: ";
+        cin >> age;
+        cout << "Enter Appointment Date (DD/MM/YYYY): ";
+        cin >> appointmentDate;
+        cout << "Enter Billing Amount: ";
+        cin >> billingAmount;
+    }
+
+    
+    void displayDetails() {
+        cout << left << setw(15) << name 
+             << setw(8) << age 
+             << setw(15) << appointmentDate 
+             << "Rs. " << fixed << setprecision(2) << billingAmount << endl;
+    }
+};
+
+int main() {
+    cout << "===== HOSPITAL MANAGEMENT SYSTEM =====" << endl;
+
+  
+    cout << "\nCreating a record using Default Constructor..." << endl;
+    Patient p1; 
+    
+ 
+    cout << "Creating a record using Parameterized Constructor..." << endl;
+    Patient p2("John Doe", 45, "15/04/2026", 1250.50);
+
+   
+    cout << "\nEnter details for a new patient:" << endl;
+    Patient p3;
+    p3.acceptDetails();
+
+ 
+    cout << "\n" << string(55, '=') << endl;
+    cout << left << setw(15) << "Patient Name" 
+         << setw(8) << "Age" 
+         << setw(15) << "Appt. Date" 
+         << "Bill Amount" << endl;
+    cout << string(55, '-') << endl;
+
+  
+    p1.displayDetails();
+    p2.displayDetails();
+    p3.displayDetails();
+
+    cout << string(55, '=') << endl;
+
+    return 0;
+}
